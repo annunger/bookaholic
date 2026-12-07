@@ -13,7 +13,7 @@
 html {
     margin: 0;
     width: 100%;
-    font-size: 14px;
+    font-size: 16px;
     background-color: var(--color-primary);
 }
 
@@ -23,12 +23,6 @@ html, body {
     min-height: 100%;
 }
 
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
 main {
     flex: 1;
     width: 90%;
@@ -36,28 +30,24 @@ main {
     margin: 0 3.5rem 0 3.5rem;;
 }
 
-/* TITLES */
+/* HEADER */
+
+header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8rem;
+  top: 0;
+  left: 0;
+  margin-left: 4rem;
+  margin-top: 1.1rem;
+}
 
 h1.title {
-
-    font-size: 4rem;
+    font-size: 1.8rem;
     font-family: "Fraunces", serif;
     font-weight: 900;
     color: var(--color-secondary);
-}
-
-h2.year {
-    margin-top: 0;
-    font-size: 2rem;
-    font-family: "Fraunces", serif;
-    font-weight: 800;
-    color: var(--color-secondary);
-}
-
-/* NAVIGATION */
-
-.navigation {
-    display: none;
 }
 
 /* SEARCH INPUT */
@@ -72,8 +62,8 @@ h2.year {
 }
 
 .search-box {
-  width: 100%;
-  max-width: 350px;
+  width: 45rem;
+
   min-height: 3rem;
 
   display: flex;
@@ -96,6 +86,7 @@ h2.year {
 
   font-family: system-ui, sans-serif;
   font-size: 0.85rem;
+  cursor: pointer;
 }
 
 .search-box:focus-within {
@@ -231,18 +222,94 @@ div.book-info {
 /* FOOTER */
 
 footer {
-    width: 100%;
-    max-height: 6rem;
-    left: 0;
-    padding: 1rem;
-    padding-right: 5rem;
+  position: fixed;
 
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1rem 3rem;
 
-    font-family: system-ui, sans-serif;
-    color: var(--color-primary);
-    background: var(--color-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.02rem;
+  font-family: system-ui, sans-serif;
+  color: var(--color-primary);
+  background: var(--color-secondary);
 }
+
+div.created-by-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.1rem;
+  align-items: center;
+}
+
+/* Pencil by Orchid
+    Source: https://www.svgrepo.com/svg/509191/pencil/
+    License: MIT — https://www.svgrepo.com/page/licensing/#MIT
+    Author/source link: https://orchid.software/en/docs/icons/
+    Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools  
+*/
+.pencil-icon {
+  display: inline-block;
+  filter: invert(1);
+  width: 1.4em;
+  height: 1.4em;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22%23000000%22%20width%3D%22800px%22%20height%3D%22800px%22%20viewBox%3D%220%200%2032%2032%22%20version%3D%221.1%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M30.133%201.552c-1.090-1.044-2.291-1.573-3.574-1.573-2.006%200-3.47%201.296-3.87%201.693-0.564%200.558-19.786%2019.788-19.786%2019.788-0.126%200.126-0.217%200.284-0.264%200.456-0.433%201.602-2.605%208.71-2.627%208.782-0.112%200.364-0.012%200.761%200.256%201.029%200.193%200.192%200.45%200.295%200.713%200.295%200.104%200%200.208-0.016%200.31-0.049%200.073-0.024%207.41-2.395%208.618-2.756%200.159-0.048%200.305-0.134%200.423-0.251%200.763-0.754%2018.691-18.483%2019.881-19.712%201.231-1.268%201.843-2.59%201.819-3.925-0.025-1.319-0.664-2.589-1.901-3.776zM22.37%204.87c0.509%200.123%201.711%200.527%202.938%201.765%201.24%201.251%201.575%202.681%201.638%203.007-3.932%203.912-12.983%2012.867-16.551%2016.396-0.329-0.767-0.862-1.692-1.719-2.555-1.046-1.054-2.111-1.649-2.932-1.984%203.531-3.532%2012.753-12.757%2016.625-16.628zM4.387%2023.186c0.55%200.146%201.691%200.57%202.854%201.742%200.896%200.904%201.319%201.9%201.509%202.508-1.39%200.447-4.434%201.497-6.367%202.121%200.573-1.886%201.541-4.822%202.004-6.371zM28.763%207.824c-0.041%200.042-0.109%200.11-0.19%200.192-0.316-0.814-0.87-1.86-1.831-2.828-0.981-0.989-1.976-1.572-2.773-1.917%200.068-0.067%200.12-0.12%200.141-0.14%200.114-0.113%201.153-1.106%202.447-1.106%200.745%200%201.477%200.34%202.175%201.010%200.828%200.795%201.256%201.579%201.27%202.331%200.014%200.768-0.404%201.595-1.24%202.458z%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+div.data-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.book-data {
+  text-decoration: none;
+  color: white;
+}
+
+/* Book by theforgesmith
+    Source: https://www.svgrepo.com/svg/447570/book/
+    License: PD — https://www.svgrepo.com/page/licensing/#PD
+    Author/source link: https://icons.theforgesmith.com/
+    Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools  
+*/
+.book-icon {
+  display: inline-block;
+  filter: invert(1);
+  width: 2em;
+  height: 2em;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800px%22%20height%3D%22800px%22%20viewBox%3D%220%200%2064%2064%22%20id%3D%22Layer_1%22%20data-name%3D%22Layer%201%22%3E%3Cpolyline%20points%3D%2250.83%2018.04%2055.47%2018.04%2055.47%2051.97%208.53%2051.97%208.53%2018.04%2013.05%2018.04%22%20fill%3D%22none%22%20stroke%3D%22%23000000%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M49.83%2C47V12c-13.57.44-17.89%2C6-17.89%2C6s-5.44-6.23-17.88-6V47a44.38%2C44.38%2C0%2C0%2C1%2C17.88%2C5S41.8%2C47.33%2C49.83%2C47Z%22%20fill%3D%22none%22%20stroke%3D%22%23000000%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%2231.94%22%20y1%3D%2218.04%22%20x2%3D%2231.94%22%20y2%3D%2251.97%22%20fill%3D%22none%22%20stroke%3D%22%23000000%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E");
+}
+
+div.repository-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.repository {
+  color: white;
+}
+
+/* Github by etn-ccis
+    Source: https://www.svgrepo.com/svg/503359/github/
+    License: MIT — https://www.svgrepo.com/page/licensing/#MIT
+    Author/source link: https://github.com/etn-ccis/blui-icons
+    Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools  
+*/
+.repository-icon {
+  display: inline-block;
+  filter: invert(1);
+  width: 2.2em;
+  height: 2.2em;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800px%22%20height%3D%22800px%22%20viewBox%3D%220%200%2024%2024%22%3E%0A%20%20%3Ctitle%3Egithub%3C%2Ftitle%3E%0A%20%20%3Crect%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M12%2C2A10%2C10%2C0%2C0%2C0%2C8.84%2C21.5c.5.08.66-.23.66-.5V19.31C6.73%2C19.91%2C6.14%2C18%2C6.14%2C18A2.69%2C2.69%2C0%2C0%2C0%2C5%2C16.5c-.91-.62.07-.6.07-.6a2.1%2C2.1%2C0%2C0%2C1%2C1.53%2C1%2C2.15%2C2.15%2C0%2C0%2C0%2C2.91.83%2C2.16%2C2.16%2C0%2C0%2C1%2C.63-1.34C8%2C16.17%2C5.62%2C15.31%2C5.62%2C11.5a3.87%2C3.87%2C0%2C0%2C1%2C1-2.71%2C3.58%2C3.58%2C0%2C0%2C1%2C.1-2.64s.84-.27%2C2.75%2C1a9.63%2C9.63%2C0%2C0%2C1%2C5%2C0c1.91-1.29%2C2.75-1%2C2.75-1a3.58%2C3.58%2C0%2C0%2C1%2C.1%2C2.64%2C3.87%2C3.87%2C0%2C0%2C1%2C1%2C2.71c0%2C3.82-2.34%2C4.66-4.57%2C4.91a2.39%2C2.39%2C0%2C0%2C1%2C.69%2C1.85V21c0%2C.27.16.59.67.5A10%2C10%2C0%2C0%2C0%2C12%2C2Z%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+
 

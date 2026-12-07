@@ -28,7 +28,7 @@ function createBookCard (book) {
         <img class="book-cover" src="${book.cover}" alt=" ${book.title}">
 
         <div class="book-info">
-            <h3 class="book-title">${book.title}</h3>
+            <h2 class="book-title">${book.title}</h3>
             <p class="book-author">${book.author}</p>
             <p class="book-publication">${book.publication}</p>
             <button class="delete-button" aria-label="Delete book">×</button>
