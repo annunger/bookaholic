@@ -12,36 +12,35 @@
 
 html {
     margin: 0;
-    width: 100%;
     font-size: 16px;
     background-color: var(--color-primary);
+    margin: 0;
 }
 
-html, body {
+body {
     margin: 0;
-    width: 100%;
-    min-height: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
 }
 
 main {
     flex: 1;
-    width: 90%;
-    max-width: 1200px;
-    margin: 0 3.5rem 0 3.5rem;;
+    margin: 0 1.2rem 0 1.2rem;;
 }
 
 /* HEADER */
 
 header {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 8rem;
-  top: 0;
-  left: 0;
-  margin-left: 4rem;
-  margin-top: 1.1rem;
-}
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, 2fr);
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    top: 0;
+    left: 0;
+    margin: 1rem 3rem 0.5rem 3rem;
+  }
 
 h1.title {
     font-size: 1.8rem;
@@ -62,9 +61,9 @@ h1.title {
 }
 
 .search-box {
-  width: 45rem;
-
-  min-height: 3rem;
+  width: 100%;
+  height: 2rem;
+  max-width: 45rem;
 
   display: flex;
   align-items: center;
@@ -93,30 +92,27 @@ h1.title {
   border-color: var(--color-secondary);
 }
 
-div.empty-space {
-    position: relative;
-    height: 3rem;
-}
-
 /* RESULTS OF SEARCHING */
 
 .search-results {
+  position: absolute;
   width: 100%;
-  max-width: 350px;
-  margin-top: 0.3rem;
+  max-width: 45rem;
+  margin-top: 0.4rem;
+  z-index: 50;
 }
 
 .search-result {
   display: block;
   width: 100%;
-  padding: 0.8rem 1rem;
+  padding: 0.3rem 1rem;
 
   border: none;
   border-bottom: 1px solid #ddd;
   background: white;
 
   font-family: system-ui, sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   text-align: left;
 
   white-space: nowrap;
@@ -139,31 +135,38 @@ div.empty-space {
 /* CARD OF A BOOK */
 
 #book-container {
-    display: flex;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    grid-auto-rows: 180px;
+    gap: 48px 0.8rem;
+    margin: 1rem auto;
+    padding-inline: 1.5rem;
+    padding-bottom: 28px;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 190px,
+        #e6c6ab 190px 194px,
+        #be9479 194px 202px,
+        transparent 202px 228px
+    );
+  }
 
 article.book-card {
     position: relative;
-    margin: 0 2rem 2rem 0;
-
-    height: 16rem;
-    aspect-ratio: 5 / 7;
+    margin: 0;
+    height: 12rem;
+    aspect-ratio: 5 / 8;
     object-fit: cover;
     border: none;
-    border-radius: 1rem;
+    border-radius: 0.2rem;
     box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.14);
     background-color: white;
 }
 
 div.book-info {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    inset: 0;
     opacity: 0;
 
     display: flex;
@@ -171,16 +174,23 @@ div.book-info {
     align-items: center;
     justify-content: center;
     gap: 0.3rem;
-
+    border-radius: inherit;
+    
+    color: white;
     font-family: system-ui, sans-serif;
     
-    background: rgba(78, 71, 89, 0.9);
+    background: rgba(61, 61, 61, 0.90);
     overflow: hidden;
 }
 
-.book-info h2,
-.book-info p {
+.book-info h2 {
+    margin: 0 0.5rem;
+    font-size: 0.8rem;
+    text-align: center;
+}
+.book-info > p {
     margin: 0;
+    font-size: 0.7rem;
 }
 
 .book-cover {
@@ -188,11 +198,6 @@ div.book-info {
     height: 100%;
     object-fit: cover;
     border-radius: inherit;
-}
-
-.book-info {
-    border-radius: inherit;
-    color: white;
 }
 
 .book-card:hover .book-info {
@@ -222,16 +227,17 @@ div.book-info {
 /* FOOTER */
 
 footer {
-  position: fixed;
-
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 1rem 3rem;
+  position: static;
+  inset: auto 0 0;
 
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+
+  gap: 0.1rem 1.5rem;
+  padding: 1.1rem 4rem;
+
   font-size: 0.85rem;
   letter-spacing: 0.02rem;
   font-family: system-ui, sans-serif;
@@ -239,10 +245,14 @@ footer {
   background: var(--color-secondary);
 }
 
+footer p {
+    margin: 0;
+}
+
 div.created-by-container {
   display: flex;
   justify-content: space-between;
-  gap: 1.1rem;
+  gap: 0.8rem;
   align-items: center;
 }
 
@@ -255,15 +265,15 @@ div.created-by-container {
 .pencil-icon {
   display: inline-block;
   filter: invert(1);
-  width: 1.4em;
-  height: 1.4em;
+  width: 1.6em;
+  height: 1.6em;
   background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22%23000000%22%20width%3D%22800px%22%20height%3D%22800px%22%20viewBox%3D%220%200%2032%2032%22%20version%3D%221.1%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M30.133%201.552c-1.090-1.044-2.291-1.573-3.574-1.573-2.006%200-3.47%201.296-3.87%201.693-0.564%200.558-19.786%2019.788-19.786%2019.788-0.126%200.126-0.217%200.284-0.264%200.456-0.433%201.602-2.605%208.71-2.627%208.782-0.112%200.364-0.012%200.761%200.256%201.029%200.193%200.192%200.45%200.295%200.713%200.295%200.104%200%200.208-0.016%200.31-0.049%200.073-0.024%207.41-2.395%208.618-2.756%200.159-0.048%200.305-0.134%200.423-0.251%200.763-0.754%2018.691-18.483%2019.881-19.712%201.231-1.268%201.843-2.59%201.819-3.925-0.025-1.319-0.664-2.589-1.901-3.776zM22.37%204.87c0.509%200.123%201.711%200.527%202.938%201.765%201.24%201.251%201.575%202.681%201.638%203.007-3.932%203.912-12.983%2012.867-16.551%2016.396-0.329-0.767-0.862-1.692-1.719-2.555-1.046-1.054-2.111-1.649-2.932-1.984%203.531-3.532%2012.753-12.757%2016.625-16.628zM4.387%2023.186c0.55%200.146%201.691%200.57%202.854%201.742%200.896%200.904%201.319%201.9%201.509%202.508-1.39%200.447-4.434%201.497-6.367%202.121%200.573-1.886%201.541-4.822%202.004-6.371zM28.763%207.824c-0.041%200.042-0.109%200.11-0.19%200.192-0.316-0.814-0.87-1.86-1.831-2.828-0.981-0.989-1.976-1.572-2.773-1.917%200.068-0.067%200.12-0.12%200.141-0.14%200.114-0.113%201.153-1.106%202.447-1.106%200.745%200%201.477%200.34%202.175%201.010%200.828%200.795%201.256%201.579%201.27%202.331%200.014%200.768-0.404%201.595-1.24%202.458z%22%2F%3E%0A%3C%2Fsvg%3E");
 }
 
 div.data-container {
   display: flex;
   justify-content: space-between;
-  gap: 1.1rem;
+  gap: 0.7rem;
   align-items: center;
 }
 
@@ -289,7 +299,7 @@ div.data-container {
 div.repository-container {
   display: flex;
   justify-content: space-between;
-  gap: 1.1rem;
+  gap: 0.8rem;
   align-items: center;
 }
 
@@ -306,10 +316,68 @@ div.repository-container {
 .repository-icon {
   display: inline-block;
   filter: invert(1);
-  width: 2.2em;
-  height: 2.2em;
+  width: 2em;
+  height: 2em;
   background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800px%22%20height%3D%22800px%22%20viewBox%3D%220%200%2024%2024%22%3E%0A%20%20%3Ctitle%3Egithub%3C%2Ftitle%3E%0A%20%20%3Crect%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M12%2C2A10%2C10%2C0%2C0%2C0%2C8.84%2C21.5c.5.08.66-.23.66-.5V19.31C6.73%2C19.91%2C6.14%2C18%2C6.14%2C18A2.69%2C2.69%2C0%2C0%2C0%2C5%2C16.5c-.91-.62.07-.6.07-.6a2.1%2C2.1%2C0%2C0%2C1%2C1.53%2C1%2C2.15%2C2.15%2C0%2C0%2C0%2C2.91.83%2C2.16%2C2.16%2C0%2C0%2C1%2C.63-1.34C8%2C16.17%2C5.62%2C15.31%2C5.62%2C11.5a3.87%2C3.87%2C0%2C0%2C1%2C1-2.71%2C3.58%2C3.58%2C0%2C0%2C1%2C.1-2.64s.84-.27%2C2.75%2C1a9.63%2C9.63%2C0%2C0%2C1%2C5%2C0c1.91-1.29%2C2.75-1%2C2.75-1a3.58%2C3.58%2C0%2C0%2C1%2C.1%2C2.64%2C3.87%2C3.87%2C0%2C0%2C1%2C1%2C2.71c0%2C3.82-2.34%2C4.66-4.57%2C4.91a2.39%2C2.39%2C0%2C0%2C1%2C.69%2C1.85V21c0%2C.27.16.59.67.5A10%2C10%2C0%2C0%2C0%2C12%2C2Z%22%2F%3E%0A%3C%2Fsvg%3E");
 }
 
 
 
+@media (max-width: 600px) {
+  
+    /* HEADER */
+
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin: 0.5rem 2rem auto 2rem;
+    }
+
+    main {
+      margin: auto 2.5rem;
+    }
+
+    /* BOOK CARD */
+
+    #book-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 40px 0.9rem;
+        margin: 1.5rem auto;
+        padding-inline-end: 0.2rem;
+
+        background: repeating-linear-gradient(
+            to bottom,
+            transparent 0 190px,
+            #e6c6ab 190px 194px,
+            #be9479 194px 202px,
+            transparent 202px 220px
+        );
+      }
+
+     /* FOOTER */
+
+    footer {
+        gap: 0.5rem;
+        padding: 1.1rem 2rem;
+        font-size: 0.8rem;
+    }
+
+    div.created-by-container,
+    div.data-container,
+    div.repository-container {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        align-items: center;
+        justify-content: start;
+        gap: 0.5rem;
+    }
+
+    footer > div > span {
+        justify-self: center;
+        font-size: 0.7rem;
+    }
+
+}

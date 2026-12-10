@@ -10,6 +10,7 @@ import { insertBook, fetchBooks, deleteBook } from "./db.js";
  * creates and displays a new book card
  * 
  * @param {Object} book - book data
+ * @param {number} book.id - unique ID of the book
  * @param {string} book.title - book title
  * @param {string} book.author - book author
  * @param {number} book.publication - publication year
@@ -28,7 +29,7 @@ function createBookCard (book) {
         <img class="book-cover" src="${book.cover}" alt=" ${book.title}">
 
         <div class="book-info">
-            <h2 class="book-title">${book.title}</h3>
+            <h2 class="book-title">${book.title}</h2>
             <p class="book-author">${book.author}</p>
             <p class="book-publication">${book.publication}</p>
             <button class="delete-button" aria-label="Delete book">×</button>
@@ -53,7 +54,7 @@ function createBookCard (book) {
 
 /**
  * SEARCH BOOK
- * Searches for books 2 seconds after the user stops typing
+ * Searches for books 1 seconds after the user stops typing
  * and displays the first five results.
  */
 
@@ -74,7 +75,7 @@ searchInput.addEventListener('input', () => {
 
   searchTimeout = setTimeout(() => {
     searchBooks(query);
-  }, 200);
+  }, 1000);
 });
 
 
@@ -82,6 +83,7 @@ function searchBooks(query) {
   fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}`)
     .then(response => response.json())
     .then(data => {
+      
       const results = data.docs.slice(0, 5);
 
       searchResults.innerHTML = '';
